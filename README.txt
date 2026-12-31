@@ -1,4 +1,4 @@
-789CLUB MINI APP — GIAO DIỆN DEMO
+789CLUB MINI APP — GIAO DIỆN 
 
 Nội dung:
 - index.html: giao diện Telegram Mini App
