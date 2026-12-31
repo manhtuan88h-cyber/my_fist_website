@@ -1,0 +1,51 @@
+789CLUB — GÓI 2 RAILWAY SERVICES
+================================
+
+GÓI NÀY DỰA TRÊN FILE GỐC BẠN ĐÃ GỬI:
+- BOT: main (17).py (đã bổ sung API Mini App và lưu user/balance bằng SQLite).
+- WEB: index.html, style.css, app.js lấy từ 789CLUB_MiniApp_Demo(1).zip; chỉ chỉnh phần hiển thị số dư để đọc từ BOT API.
+
+CẤU TRÚC
+- BOT/  -> đưa TOÀN BỘ nội dung bên trong vào GitHub repository MAX789BOT.
+- WEB/  -> đưa TOÀN BỘ nội dung bên trong vào GitHub repository my_fist_website.
+
+THỨ TỰ TRIỂN KHAI
+1) Railway: tạo/deploy service BOT từ repository MAX789BOT.
+   Variables bắt buộc: BOT_TOKEN, ADMIN_ID, MINIAPP_URL.
+   MINIAPP_URL tạm thời có thể để trống ở lần deploy đầu.
+   Add Railway Volume và mount tại /data.
+   Variable DATABASE_PATH=/data/789club.sqlite3
+   Bật public domain cho BOT service.
+
+2) Railway: tạo/deploy service WEB từ repository my_fist_website.
+   Variable BOT_API_URL=https://<PUBLIC-DOMAIN-CUA-BOT>
+   WEB sẽ phục vụ Mini App và chuyển tiếp /api/me về BOT. WEB không tự lưu số dư.
+
+3) Quay lại BOT service, đặt MINIAPP_URL=https://<PUBLIC-DOMAIN-CUA-WEB> rồi redeploy BOT.
+
+4) Mở Telegram, vào bot và gửi /start. Bấm nút 🌐 MỞ MINI APP 789CLUB.
+   Người dùng cần /start bot ít nhất một lần để tài khoản được tạo.
+
+CÁCH ĐỒNG BỘ SỐ DƯ
+- BOT là nơi duy nhất lưu số dư trong SQLite trên volume của BOT service.
+- WEB không có database/số dư riêng; mỗi lần mở hoặc quay lại Mini App, WEB lấy số dư hiện tại qua BOT API.
+- API kiểm tra Telegram WebApp initData bằng BOT_TOKEN ở phía server. Không truyền BOT_TOKEN sang WEB.
+
+GIỚI HẠN CỦA BẢN NÀY
+- Giao diện Mini App gốc có các màn hình demo. Số dư trên đầu trang và màn hình tài khoản lấy từ BOT thật.
+- Trò chơi, nạp/rút, nạp thẻ, nhập code trong Mini App vẫn là màn hình xem trước; thao tác chính thức tiếp tục trong bot. Không có API Mini App để tự tăng/giảm số dư.
+- Nạp tiền trong bot vẫn cần Admin xác minh giao dịch trước khi cộng tiền.
+- Không import dữ liệu JSON cũ; tài khoản/số dư trong database mới bắt đầu trống theo yêu cầu trước đó của bạn.
+
+LƯU Ý QUAN TRỌNG
+- Không xóa Railway Volume của BOT, nếu không database SQLite có thể mất.
+- Không đặt BOT_TOKEN trong GitHub hoặc trong file frontend. Chỉ nhập trong Railway Variables của BOT.
+- Đừng chạy cả hai service với cùng một Procfile: BOT dùng BOT/Procfile; WEB dùng WEB/Procfile.
+- API Mini App hiện chỉ công khai endpoint GET /api/me qua proxy WEB; các màn hình nạp/rút vẫn là demo, không tạo giao dịch thật.
+
+
+QR TRONG MINI APP
+- Đặt file QR_VietQR.png cùng thư mục với BOT/main.py trong repo MAX789BOT (đúng tên, đúng chữ hoa/thường).
+- BOT cung cấp ảnh tại /api/qr; WEB chuyển tiếp tại /api/qr để Mini App hiển thị.
+- Không cần đưa BOT_TOKEN vào WEB. Giữ nguyên BOT_API_URL như phần cấu hình bên trên.
+- Mục QR trong Mini App chỉ hiển thị ảnh. Khách vẫn cần mở mục Nạp tiền trong bot để nhận mã nội dung chuyển khoản chính xác; không tự động cộng tiền từ việc chỉ quét QR.
