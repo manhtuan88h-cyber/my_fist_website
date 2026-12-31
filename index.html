@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170b0b">
+  <title>Tài Xỉu 789CLUB — Mini App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top">
+      <div class="brand-mark">👑</div>
+      <div><div class="brand">789CLUB</div><div class="sub">MINI APP • BẢN GIAO DIỆN DEMO</div></div>
+      <button class="avatar" aria-label="Tài khoản">👤</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-kicker">CHÀO MỪNG BẠN ĐẾN VỚI</div>
+      <h1>TÀI XỈU <span>789CLUB</span></h1>
+      <p>Giao diện Mini App trên Telegram</p>
+      <div class="wallet">
+        <div><small>SỐ DƯ DEMO</small><strong id="balance">50.000 điểm</strong></div>
+        <span class="coin">🪙</span>
+      </div>
+    </section>
+
+    <section class="section-head"><h2>🎮 TRÒ CHƠI</h2><span>Chọn trò chơi</span></section>
+    <section class="games">
+      <button class="game-card featured" data-game="taixiu"><span class="game-icon">🎲</span><b>TÀI XỈU</b><small>Xúc xắc demo</small></button>
+      <button class="game-card" data-game="baucua"><span class="game-icon">🦀</span><b>BẦU CUA</b><small>Bản mô phỏng</small></button>
+      <button class="game-card" data-game="xocdia"><span class="game-icon">🥣</span><b>XÓC ĐĨA</b><small>Bản mô phỏng</small></button>
+    </section>
+
+    <section class="panel" id="game-panel">
+      <div class="panel-title"><span id="game-title">🎲 TÀI XỈU DEMO</span><span class="demo-tag">ĐIỂM ẢO</span></div>
+      <p class="hint">Chế độ minh hoạ bằng điểm ảo, không giao dịch tiền thật.</p>
+      <div class="dice-row" id="dice">⚀ <span>⚁</span> ⚂</div>
+      <div class="bet-row"><button class="choice active" data-choice="TÀI">TÀI</button><button class="choice" data-choice="XỈU">XỈU</button></div>
+      <div class="stake-row"><label for="stake">Điểm demo</label><input id="stake" type="number" min="1" max="50000" value="1000"></div>
+      <button class="primary" id="play">🎲 LĂN XÚC XẮC DEMO</button>
+      <p class="result" id="result">Chọn cửa và bấm chơi để xem kết quả mô phỏng.</p>
+    </section>
+
+    <section class="section-head"><h2>💳 TÀI KHOẢN</h2><span>Chức năng minh hoạ</span></section>
+    <section class="actions">
+      <button data-action="deposit">💰 Nạp tiền</button>
+      <button data-action="withdraw">💸 Rút tiền</button>
+      <button data-action="card">📱 Nạp thẻ cào</button>
+      <button data-action="code">🎁 Nhập code</button>
+    </section>
+    <div class="notice" id="notice">Các mục nạp/rút/thẻ/code hiện là giao diện mẫu. Chưa kết nối thanh toán hoặc số dư bot.</div>
+    <footer>789CLUB · Mini App UI demo</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
