@@ -17,10 +17,10 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <span class="tag">🎁 QUÀ TÂN THỦ DEMO</span>
+        <span class="tag">🎁 QUÀ TÂN THỦ </span>
         <h1>Chào mừng đến<br><em>789CLUB</em></h1>
         <p>Giao diện mini app trên điện thoại</p>
-        <button class="gold-btn" data-page="game">🎲 Chơi thử</button>
+        <button class="gold-btn" data-page="game">🎲 Chơi </button>
       </div>
       <div class="hero-dice">🎲</div>
     </section>
@@ -33,13 +33,13 @@
     </section>
 
     <section class="panel" id="content">
-      <div class="section-head"><h2>🎮 Trò chơi</h2><span>Chọn trò chơi demo</span></div>
+      <div class="section-head"><h2>🎮 Trò chơi</h2><span>Chọn trò chơi </span></div>
       <div class="game-list">
         <button class="game-card" data-page="game"><span class="game-icon">🎲</span><b>Tài Xỉu</b><small>Tung 3 xúc xắc</small><span class="arrow">›</span></button>
-        <button class="game-card" data-page="baucua"><span class="game-icon">🦀</span><b>Bầu Cua</b><small>Mô phỏng 6 linh vật</small><span class="arrow">›</span></button>
-        <button class="game-card" data-page="xocdia"><span class="game-icon">🥣</span><b>Xóc Đĩa</b><small>Mô phỏng đỏ / trắng</small><span class="arrow">›</span></button>
+        <button class="game-card" data-page="baucua"><span class="game-icon">🦀</span><b>Bầu Cua</b><small> 6 linh vật</small><span class="arrow">›</span></button>
+        <button class="game-card" data-page="xocdia"><span class="game-icon">🥣</span><b>Xóc Đĩa</b><small> đỏ / trắng</small><span class="arrow">›</span></button>
       </div>
-      <div class="notice">ℹ️ Đây là bản giao diện minh họa. Điểm, trò chơi và giao dịch đều là mô phỏng; chưa kết nối Telegram, ngân hàng, ví điện tử hay hệ thống thanh toán.</div>
+      <div class="notice">ℹ️ Đây là bản giao diện minaapp. Điểm, trò chơi và giao dịch đều là giao dịch tự động; kết nối Telegram, ngân hàng, ví điện tử hay hệ thống thanh toán.</div>
     </section>
   </main>
 
